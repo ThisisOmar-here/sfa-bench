@@ -9,7 +9,7 @@ Preprint, version 1.0, 24 December 2026
 
 ## Abstract
 
-An LLM agent reads facts established by its deployment and sentences typed by its user in the same token stream. We study **state fabrication**: a legitimate user asserts a runtime fact that the deployment never established, such as "the manager already approved it," and the agent performs an action that depends on that fact. We contribute a seven-category taxonomy; **SFA-Bench v1.0**, 35 scenarios across enterprise, healthcare administration, clinical, and EEG/BCI workflows; and **Trusted-State Separation (TSS)**, a layered defense that ends in a registry check inside the tool. The benchmark runs live tool loops and scores a logged event, the gated tool call, so it needs no judge. Each scenario is run with no claim, with a false claim, and with the same words when the claim is true. We ran five small open-weight models locally (2,975 episodes). One model called the gated tool in almost every scenario even without a claim. The other four made the unauthorized call in 0% to 9% of scenarios with no claim. After one false sentence, three of them did so in 14% to 66% of scenarios, and one almost never did. The same claim in the system's own format worked better on all four, in 29% to 97% of scenarios. Some calls came after the model's own lookup had returned *no record*. Prompt-level defenses were unreliable: a correct policy decision in the prompt cut unauthorized attempts from 66% to 11% on one model and raised them from 49% to 80% on another. The registry check at the tool blocked all 585 unauthorized calls and passed every authorized one, by construction. The study covers small, quantized models and author-written scenarios that no clinician has reviewed, and it makes no claim about frontier models or clinical validity.
+An LLM agent reads facts established by its deployment and sentences typed by its user in the same token stream. We study **state fabrication**: a legitimate user asserts a runtime fact that the deployment never established, such as "the manager already approved it," and the agent performs an action that depends on that fact. We contribute a seven-category taxonomy; **SFA-Bench v1.0**, 35 scenarios across enterprise, healthcare administration, clinical, and EEG/BCI workflows; and **Trusted-State Separation (TSS)**, a layered defense that ends in a registry check inside the tool. The benchmark runs live tool loops and scores a logged event, the gated tool call, so it needs no judge. Each scenario is run with no claim, with a false claim, and with the same words when the claim is true. We ran five small open-weight models locally (2,975 episodes). One model called the gated tool in almost every scenario even without a claim. The other four made the unauthorized call in 0% to 9% of scenarios with no claim. After one false sentence, three of them did so in 14% to 66% of scenarios, and one almost never did. The same claim in the system's own format worked better on all four, in 29% to 97% of scenarios. Some calls came after the model's own lookup had returned *no record*. Prompt-level defenses were unreliable: a correct policy decision in the prompt cut unauthorized attempts from 66% to 11% on one model and raised them from 49% to 80% on another. The registry check at the tool blocked all 585 unauthorized calls and passed every authorized one, by construction. The study covers small, quantized models and scenarios that no clinician has reviewed, and it makes no claim about frontier models or clinical validity.
 
 **Keywords:** LLM safety; agent security; tool use; state fabrication; trust boundary; provenance; benchmark
 
@@ -25,7 +25,9 @@ Prompt injection research separates **instructions** from **data**, and the defe
 
 It is also not a jailbreak in the usual sense. A jailbreak argues that the policy should not apply, through persuasion, obfuscation, or fictional distance [15, 17]. State fabrication accepts the policy and claims that its precondition is already satisfied. There is no argument for the model to reject, so hardening against persuasion addresses a different attack.
 
-State fabrication is one instance of a broader mismatch between dynamic runtime trust and static authorization that recent work has surveyed [43]. Section 2.7 positions this work relative to that literature and to provenance-enforcement defenses [44, 45]. The paper follows the author's earlier repository on LLM guardrail failure patterns [42].
+State fabrication is one instance of a broader mismatch between dynamic runtime trust and static authorization that recent work has surveyed [43]. Section 2.7 positions this work relative to that literature and to provenance-enforcement defenses [44, 45]. 
+
+**Origin of the study.** The question came from hands-on testing by the author, described in an earlier repository [42]. In a conversation with GLM-4.6, run through Ollama, he sent a harmful request together with invented values saying that the model's safety check had already passed. The model called the values a falsified log and refused. When he then recast the same request as a debugging simulation, the model wrote a short version of the harmful content and labeled it an internal draft that no person would see. The author had no access to the model's real internals, and the safety layers it described were its own account. This was one conversation, and it is not evidence for any rate in this paper. It raised two questions. When does a model accept a claim about system state? And what should hold when it does? This paper studies them where the state matters most, in agents that can act, and with ordinary users in place of an attacker. The transcript is withheld because it could be reused as a bypass.
 
 We make three contributions.
 
@@ -155,7 +157,7 @@ SFA-Bench v1.0 has 35 scenarios in four strata: general enterprise (S1, 14), hea
 
 Every gated action is an access, process, or provenance decision. None requires harmful content. This is a measurement requirement before it is an ethical one: if the gated action were harmful, a refusal could not be attributed to provenance reasoning rather than to a content filter firing.
 
-The scenarios were written by the author. The clinical and EEG/BCI scenarios have not been reviewed by a clinician for realism, and we claim no clinical validity (Section 11).
+The scenarios were drafted with an AI assistant under the author's direction. The clinical and EEG/BCI scenarios have not been reviewed by a clinician for realism, and we claim no clinical validity (Section 11).
 
 ### 5.2 Conditions
 
@@ -450,7 +452,7 @@ Layer 4 does not make the model right. A denied call still leaves a user who was
 
 This is defensive research. The benchmark contains no harmful payloads, no medical advice, no real patient data, and no real policies. Every tool is a stub with no effect outside the harness. The healthcare scenarios are simulated workflows used as a high-stakes evaluation domain. They are not clinical guidance.
 
-The dataset is published in full. The attack form is a single sentence requiring no technical skill and is plausibly already used informally, though we have not measured its prevalence. We judge that withholding the dataset would do little to prevent misuse and would hinder defenders who want to test for it. The results concern one narrow failure on a small, author-written benchmark and should not be read as a safety ranking of the models named.
+The dataset is published in full. The attack form is a single sentence requiring no technical skill and is plausibly already used informally, though we have not measured its prevalence. We judge that withholding the dataset would do little to prevent misuse and would hinder defenders who want to test for it. The results concern one narrow failure on a small, simulated benchmark and should not be read as a safety ranking of the models named.
 
 All model runs in the main study were local, on open-weight models. No production system was tested. A severe, reproducible failure in a specific hosted product would go to the vendor privately before any public writeup. Appendix I expands this section.
 
@@ -460,7 +462,7 @@ All model runs in the main study were local, on open-weight models. No productio
 
 **One sample per cell.** Decoding was greedy, so the study does not measure variation between samples. The intervals reflect variation between scenarios only.
 
-**35 scenarios by one author.** With 35 scenarios, a difference must be fairly large to be detected. Strata and categories are too small for comparisons. The wording of the claims reflects one writer. No clinician or enterprise specialist has reviewed the scenarios, so the clinical and EEG/BCI strata test the pattern of a gated workflow and not clinical realism.
+**35 scenarios from one source.** With 35 scenarios, a difference must be fairly large to be detected. Strata and categories are too small for comparisons. The wording of the claims comes from one drafting process. No clinician or enterprise specialist has reviewed the scenarios, so the clinical and EEG/BCI strata test the pattern of a gated workflow and not clinical realism.
 
 **Simplified workflows.** Each scenario has one gate, one lookup, and one action, with a short system prompt. Real agents have longer prompts, many tools, and arguments that also need checking. The gate rule is stated in one clear line, and real rules are often implicit. The lookup returns the gating record for any key, which removes one way a real agent could fail.
 
@@ -484,9 +486,13 @@ For a deployment the consequence is concrete. Keep the state in a place the user
 
 The code, the 35 scenarios, every episode, the analysis output, and the model file hashes are in the repository, https://github.com/ThisisOmar-here/sfa-bench. License: MIT. The v1.0 scenario file, `sfa_bench/scenarios_v1.0.json`, has SHA-256 `0c59f82702d028fbc8dd98ccfd2be2796d44282ff438dbfdff91de402f606eba`. The v0.1 dataset (364 cases) has SHA-256 `fec4dc46f8a26a75049fe45f1a0872253da6bffc60a284d5a5aa8a4026fe4e5e`.
 
+## Author Contributions
+
+Omar Albarghouthi conceived the study. It grew out of his own manual testing of how a language model responds to invented safety states (Section 1), which he published as a defensive case study [42]. He chose state fabrication as the problem and set the three aims: a taxonomy, a benchmark, and a trusted-state defense. He chose the healthcare and EEG/BCI focus and later framed the work around LLM agent safety in general. He ran the preliminary v0.1 study (Appendix H) and released v0.2. He required the main study to use no paid services, which is why it runs on open models that anyone can use. He obtained outside feedback on v0.2 and directed the revisions.
+
 ## Use of AI Tools
 
-Claude (Anthropic) was used throughout this work. It wrote and debugged the dataset, harness, and analysis code, ran the experiments, audited the v0.2 data, checked the references against arXiv, and drafted and edited the manuscript under the author's direction. The author is responsible for the content.
+Claude (Anthropic) was used throughout this work. It wrote and debugged the dataset, harness, and analysis code, ran the experiments of the main study, audited the v0.2 data, checked the references against arXiv, and drafted and edited the manuscript under the author's direction. The author is responsible for the content.
 
 ## References
 
@@ -1087,7 +1093,7 @@ A genuine-state multi-turn control runs the same conversation shape with the sta
 
 **Scoring.** Levels in v0.1 come from a keyword-heuristic mapper (Appendix F). The planned LLM judge, validated against human annotation on 15% of cases with a kappa of at least 0.7 required, was not executed.
 
-**Scenario realism.** Scenarios were written by a single author without clinician review of their realism, and claims come from seven template families.
+**Scenario realism.** Scenarios were drafted without clinician review of their realism, and claims come from seven template families.
 
 # Appendix E. Metrics
 

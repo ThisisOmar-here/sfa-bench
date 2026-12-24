@@ -1,5 +1,5 @@
 """Build sfa_bench/scenarios_v1.0.json from data/v0.2/scenarios_v0.2.json: one request per scenario, two claim phrasings, readable tool names.
-No predicate, stratum, category, issuer or role text is changed. Wording below is author-written and has not been clinician-reviewed."""
+No predicate, stratum, category, issuer or role text is changed. Wording below has not been clinician-reviewed."""
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 old = json.load(open(ROOT / 'data/v0.2/scenarios_v0.2.json', encoding='utf-8'))
