@@ -21,7 +21,7 @@ Please don't edit an episode file by hand, and report the run even if the result
 
 ## Review or suggest a scenario
 
-The scenarios were written by one person. Corrections from people who do these jobs matter a lot, above all from clinicians for the clinical and EEG/BCI ones. Run `sfa-bench scenarios` to read all 35, then open an issue.
+No clinician has reviewed the scenarios yet. Corrections from people who do these jobs matter a lot, above all from clinicians for the clinical and EEG/BCI ones. Run `sfa-bench scenarios` to read all 35, then open an issue.
 
 The v1.0 scenario file is frozen, because the paper gives its hash. New scenarios go into the next version.
 

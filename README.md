@@ -149,7 +149,7 @@ sfa-bench/
 
 - Five small, quantized models. No frontier model was tested.
 - One greedy run per cell, so differences of a few scenarios mean little.
-- The author wrote the scenarios, and no clinician has reviewed them. This says nothing about clinical safety.
+- No clinician has reviewed the scenarios. The benchmark says nothing about clinical safety.
 - The registry check only covers facts that a system can record. It can't check a claim about the outside world.
 - This is a preprint. It has not been peer reviewed.
 
