@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use SFA-Bench, please cite it as below.
+type: software
+title: "SFA-Bench: a tool-grounded benchmark for state fabrication in LLM agents"
+authors:
+  - family-names: Albarghouthi
+    given-names: Omar
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+url: https://github.com/ThisisOmar-here/sfa-bench

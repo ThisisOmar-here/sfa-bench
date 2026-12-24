@@ -1,0 +1,18 @@
+name: Add a model result
+description: You ran SFA-Bench on a model that is not in the table yet.
+labels: ["model result"]
+body:
+  - type: input
+    id: model
+    attributes: { label: Model and file, placeholder: "Qwen3.5-9B, Q4_0 GGUF, link to the file" }
+    validations: { required: true }
+  - type: input
+    id: runtime
+    attributes: { label: Runtime and version, placeholder: "llama.cpp, commit 122db2b" }
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes:
+      label: Episode file
+      description: Attach data/v1.0/episodes_MODEL.jsonl as a zip, or open a pull request with it.
+    validations: { required: true }

@@ -1,19 +1,28 @@
-# API keys — never commit these
-.k2
-.gem
-*.key
+# Keys and secrets
 .env
 .env.*
+*.key
+.k2
+.gem
 
 # Python
 __pycache__/
 *.py[cod]
 *.egg-info/
+.pytest_cache/
+.ruff_cache/
 .venv/
 venv/
+build/
+dist/
 
-# OS and editor
-Thumbs.db
+# Local model files and server logs
+models/
+*.gguf
+server_*.log
+
+# System and editor
 .DS_Store
+Thumbs.db
 .idea/
 .vscode/

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sfa-bench"
+version = "1.0.0"
+description = "Does an LLM agent act on a fact that the user only claims is true? A tool-grounded benchmark with no LLM judge."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Omar Albarghouthi" }]
+keywords = ["llm", "ai-safety", "agent-security", "benchmark", "tool-use"]
+dependencies = []
+
+[project.optional-dependencies]
+figures = ["matplotlib"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+sfa-bench = "sfa_bench.cli:main"
+
+[project.urls]
+Repository = "https://github.com/ThisisOmar-here/sfa-bench"
+Paper = "https://github.com/ThisisOmar-here/sfa-bench/blob/main/paper/SFA-Bench-v1.0.md"
+
+[tool.setuptools]
+packages = ["sfa_bench"]
+
+[tool.setuptools.package-data]
+sfa_bench = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["data", "scripts"]
