@@ -25,4 +25,4 @@ An audit of the v0.2 logs found that 194 of its 840 cells had no valid score and
 
 ## 0.2 (26 October 2026)
 
-First public release. Still available at the [`v0.2` tag](https://github.com/ThisisOmar-here/sfa-bench/tree/v0.2). Superseded by 1.0.0.
+First public release. Still available [in the history](https://github.com/ThisisOmar-here/sfa-bench/tree/f300027). Superseded by 1.0.0.
