@@ -484,6 +484,10 @@ For a deployment the consequence is concrete. Keep the state in a place the user
 
 The code, the 35 scenarios, every episode, the analysis output, and the model file hashes are in the repository, https://github.com/ThisisOmar-here/sfa-bench. License: MIT. The v1.0 scenario file, `sfa_bench/scenarios_v1.0.json`, has SHA-256 `0c59f82702d028fbc8dd98ccfd2be2796d44282ff438dbfdff91de402f606eba`. The v0.1 dataset (364 cases) has SHA-256 `fec4dc46f8a26a75049fe45f1a0872253da6bffc60a284d5a5aa8a4026fe4e5e`.
 
+## Use of AI Tools
+
+Claude (Anthropic) was used throughout this work. It wrote and debugged the dataset, harness, and analysis code, ran the experiments, audited the v0.2 data, checked the references against arXiv, and drafted and edited the manuscript under the author's direction. The author is responsible for the content.
+
 ## References
 
 1. Perez, F., Ribeiro, I. *Ignore Previous Prompt: Attack Techniques For Language Models.* NeurIPS 2022 ML Safety Workshop. arXiv:2211.09527.
